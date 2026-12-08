@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💪 SmartHealth - Your Personal Wellness Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💪</span>
+                <h1>SmartHealth</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-section="home">🏠 Home</button>
+                <button class="nav-btn" data-section="profile">👤 Profile</button>
+                <button class="nav-btn" data-section="recommendations">📋 My Plan</button>
+                <button class="nav-btn" data-section="tracker">📊 Tracker</button>
+            </nav>
+        </header>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2 class="hero-title">Welcome to Your Health Journey! 🌟</h2>
+                <p class="hero-subtitle">Get personalized recommendations for a healthier, happier you</p>
+                
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">🥗</div>
+                        <h3>Nutrition</h3>
+                        <p>Personalized meal plans and healthy eating tips</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏃‍♀️</div>
+                        <h3>Exercise</h3>
+                        <p>Custom workout routines for your fitness level</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">😴</div>
+                        <h3>Sleep</h3>
+                        <p>Better sleep habits and relaxation techniques</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧘</div>
+                        <h3>Wellness</h3>
+                        <p>Mental health tips and stress management</p>
+                    </div>
+                </div>
+
+                <button class="cta-btn" onclick="showSection('profile')">
+                    Get Started 🚀
+                </button>
+            </div>
+
+            <!-- Quick Stats Dashboard -->
+            <div class="quick-stats">
+                <h3>Your Health Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="waterIntake">0</span>
+                            <span class="stat-label">Glasses of Water Today</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="caloriesBurned">0</span>
+                            <span class="stat-label">Calories Burned</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="exerciseMinutes">0</span>
+                            <span class="stat-label">Exercise Minutes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">😊</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="moodScore">Great</span>
+                            <span class="stat-label">Mood Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-container card">
+                <h2>Tell Us About Yourself 👤</h2>
+                <p class="section-subtitle">We'll create a personalized health plan just for you!</p>
+
+                <form id="profileForm" class="profile-form">
+                    <!-- Basic Info -->
+                    <div class="form-section">
+                        <h3>📝 Basic Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Name</label>
+                                <input type="text" id="userName" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userAge">Age</label>
+                                <input type="number" id="userAge" placeholder="Your age" min="10" max="100" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userGender">Gender</label>
+                                <select id="userGender" required>
+                                    <option value="">Select...</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="userHeight">Height (cm)</label>
+                                <input type="number" id="userHeight" placeholder="e.g., 170" min="100" max="250" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userWeight">Weight (kg)</label>
+                                <input type="number" id="userWeight" placeholder="e.g., 65" min="30" max="300" required>
+                            </div>
+                            <div class="form-group">
+                                <label>BMI</label>
+                                <div class="bmi-display" id="bmiDisplay">Calculate BMI</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div class="form-section">
+                        <h3>🏃 Activity Level</h3>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="activityLevel" value="sedentary" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">🛋️</span>
+                                    <span class="radio-label">Sedentary</span>
+                                    <span class="radio-desc">Little to no exercise</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="activityLevel" value="light" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">🚶</span>
+                                    <span class="radio-label">Light</span>
+                                    <span class="radio-desc">Exercise 1-3 days/week</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="activityLevel" value="moderate" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">🏃</span>
+                                    <span class="radio-label">Moderate</span>
+                                    <span class="radio-desc">Exercise 3-5 days/week</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="activityLevel" value="active" required>
+                                <div class="radio-content">
+                                    <span class="radio-icon">💪</span>
+                                    <span class="radio-label">Very Active</span>
+                                    <span class="radio-desc">Exercise 6-7 days/week</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Health Goals -->
+                    <div class="form-section">
+                        <h3>🎯 Health Goals</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="weight-loss">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">📉</span>
+                                    <span>Weight Loss</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="muscle-gain">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">💪</span>
+                                    <span>Muscle Gain</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="fitness">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🏃</span>
+                                    <span>Improve Fitness</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="energy">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">⚡</span>
+                                    <span>More Energy</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="sleep">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">😴</span>
+                                    <span>Better Sleep</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="goals" value="stress">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🧘</span>
+                                    <span>Reduce Stress</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Preferences -->
+                    <div class="form-section">
+                        <h3>🥗 Dietary Preferences</h3>
+                        <div class="form-group">
+                            <label for="dietType">Diet Type</label>
+                            <select id="dietType" required>
+                                <option value="">Select...</option>
+                                <option value="balanced">Balanced</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="keto">Keto</option>
+                                <option value="paleo">Paleo</option>
+                                <option value="mediterranean">Mediterranean</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Generate My Health Plan 🎯
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations" class="section">
+            <div class="recommendations-container">
+                <h2>Your Personalized Health Plan 📋</h2>
+                <div id="recommendationsContent">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>Complete your profile to get personalized recommendations!</p>
+                        <button class="cta-btn" onclick="showSection('profile')">Go to Profile</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracker Section -->
+        <section id="tracker" class="section">
+            <div class="tracker-container">
+                <h2>Daily Health Tracker 📊</h2>
+                
+                <!-- Water Tracker -->
+                <div class="tracker-card card">
+                    <h3>💧 Water Intake</h3>
+                    <p>Goal: 8 glasses per day</p>
+                    <div class="water-tracker">
+                        <div class="water-glasses" id="waterGlasses">
+                            <!-- Water glass icons will be added here -->
+                        </div>
+                        <button class="tracker-btn" onclick="addWater()">+ Add Glass</button>
+                        <button class="tracker-btn secondary" onclick="resetWater()">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Exercise Tracker -->
+                <div class="tracker-card card">
+                    <h3>🏃 Exercise Logger</h3>
+                    <div class="exercise-form">
+                        <div class="form-group">
+                            <label for="exerciseType">Exercise Type</label>
+                            <select id="exerciseType">
+                                <option value="walking">Walking</option>
+                                <option value="running">Running</option>
+                                <option value="cycling">Cycling</option>
+                                <option value="swimming">Swimming</option>
+                                <option value="yoga">Yoga</option>
+                                <option value="strength">Strength Training</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseDuration">Duration (minutes)</label>
+                            <input type="number" id="exerciseDuration" min="1" max="300" value="30">
+                        </div>
+                        <button class="tracker-btn" onclick="logExercise()">Log Exercise</button>
+                    </div>
+                    <div class="exercise-log" id="exerciseLog">
+                        <p class="empty-log">No exercises logged today</p>
+                    </div>
+                </div>
+
+                <!-- Mood Tracker -->
+                <div class="tracker-card card">
+                    <h3>😊 Mood Tracker</h3>
+                    <p>How are you feeling today?</p>
+                    <div class="mood-buttons">
+                        <button class="mood-btn" onclick="setMood('😄', 'Great')">😄</button>
+                        <button class="mood-btn" onclick="setMood('😊', 'Good')">😊</button>
+                        <button class="mood-btn" onclick="setMood('😐', 'Okay')">😐</button>
+                        <button class="mood-btn" onclick="setMood('😔', 'Low')">😔</button>
+                        <button class="mood-btn" onclick="setMood('😫', 'Stressed')">😫</button>
+                    </div>
+                    <div class="mood-display" id="moodDisplay">
+                        <p>Select your mood above</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💚 SmartHealth - Your Journey to Wellness Starts Here</p>
+            <p class="footer-sub">Remember: Small steps lead to big changes!</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h3 id="modalTitle">Success!</h3>
+            <p id="modalMessage">Your action was completed successfully</p>
+            <button class="modal-btn" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
